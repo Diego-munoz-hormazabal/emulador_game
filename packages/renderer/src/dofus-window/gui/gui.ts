@@ -90,7 +90,8 @@ export interface GUI extends TypedEmitter<GUIEvents> {
   isConnected: boolean
   loginScreen: {
     _connectMethod: 'manual' | 'lastCharacter' | 'lastServer'
-    _login: (login: string, password: string, unknownParam: boolean) => void
+    // since game build ~1.7x the login screen takes a single credentials object
+    _login: (credentials: { account: string; password: string; save?: boolean }) => void
   }
   shopFloatingToolbar: {
     hide: () => void
