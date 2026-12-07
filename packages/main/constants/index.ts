@@ -3,6 +3,8 @@ import { app } from 'electron'
 export const APP_PATH = app.getAppPath()
 export const LOGS_PATH = app.getPath('logs')
 export const GAME_PATH = app.getPath('userData') + '/game/'
+// the local game server only listens on loopback
+export const LOCAL_SERVER_HOST = '127.0.0.1'
 export const CHARACTER_IMAGES_PATH = app.getPath('userData') + '/character-images/'
 // proxyconnection.touch.dofus.com no longer resolves; production moved here
 export const DOFUS_ORIGIN = 'https://dt-proxy-production-login.ankama-games.com/'

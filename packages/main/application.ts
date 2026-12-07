@@ -9,22 +9,20 @@ import {
 } from '@lindo/shared'
 import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron'
 import crypto from 'crypto'
-import express from 'express'
-import getPort from 'get-port'
 import { Server } from 'http'
 import { observe } from 'mobx'
 import { AddressInfo } from 'net'
-import { APP_PATH, CHARACTER_IMAGES_PATH, GAME_PATH } from './constants'
+import { APP_PATH, CHARACTER_IMAGES_PATH, GAME_PATH, LOCAL_SERVER_HOST } from './constants'
 import fs from 'fs-extra'
 // @vite-ignore
 import originalFs from 'original-fs'
 import { getAppMenu } from './menu'
 import { MultiAccount } from './multi-account'
+import { createLocalServer } from './local-server'
 import { openWebAuthWindow } from './web-auth'
 import { runUpdater } from './updater'
 import { GameWindow, OptionWindow } from './windows'
 import path, { join } from 'path'
-import cors from 'cors'
 import { I18n } from './utils'
 import { logger, setupRendererLogger } from './logger'
 import { Locales } from '@lindo/i18n'
@@ -55,19 +53,20 @@ export class Application {
       hash = hashSum.digest('hex')
     }
 
-    // create express server to serve game file
-    const serveGameServer = express()
-    serveGameServer.use(
-      cors({
-        origin: '*'
-      })
-    )
-    serveGameServer.use('/game', express.static(GAME_PATH))
-    serveGameServer.use('/renderer', express.static(join(__dirname, '../renderer/')))
-    serveGameServer.use('/character-images', express.static(CHARACTER_IMAGES_PATH))
-    serveGameServer.use('/changelog', express.static(APP_PATH + '/CHANGELOG.md'))
-    const gameServerPort = await getPort({ port: 3000 })
-    const gameServer: Server = serveGameServer.listen(gameServerPort)
+    // local server for the game files (loopback only, see local-server.ts)
+    // eslint-disable-next-line dot-notation
+    const devServer = `http://${process.env['VITE_DEV_SERVER_HOST']}:${process.env['VITE_DEV_SERVER_PORT']}`
+    const { server: gameServer } = await createLocalServer({
+      host: LOCAL_SERVER_HOST,
+      preferredPort: 3000,
+      routes: {
+        '/game': GAME_PATH,
+        '/renderer': join(__dirname, '../renderer/'),
+        '/character-images': CHARACTER_IMAGES_PATH,
+        '/changelog': APP_PATH + '/CHANGELOG.md'
+      },
+      extraOrigins: app.isPackaged ? [] : [devServer]
+    })
 
     // set default language
     if (!rootStore.appStore._language) {
@@ -182,7 +181,7 @@ export class Application {
     const serverAddress: AddressInfo = this._gameServer.address() as AddressInfo
     const gWindow = await GameWindow.init({
       index,
-      url: 'http://localhost:' + serverAddress.port + '/renderer/index.html',
+      url: 'http://' + LOCAL_SERVER_HOST + ':' + serverAddress.port + '/renderer/index.html',
       store: this._rootStore,
       team,
       teamWindow
@@ -217,9 +216,9 @@ export class Application {
       const serverAddress: AddressInfo = this._gameServer.address() as AddressInfo
       const gWindow = this._gWindows.find((gWindow) => gWindow.id === event.sender.id)
       const context: GameContext = {
-        gameSrc: 'http://localhost:' + serverAddress.port + '/game/index.html?delayed=true',
-        characterImagesSrc: 'http://localhost:' + serverAddress.port + '/character-images/',
-        changeLogSrc: 'http://localhost:' + serverAddress.port + '/changelog',
+        gameSrc: 'http://' + LOCAL_SERVER_HOST + ':' + serverAddress.port + '/game/index.html?delayed=true',
+        characterImagesSrc: 'http://' + LOCAL_SERVER_HOST + ':' + serverAddress.port + '/character-images/',
+        changeLogSrc: 'http://' + LOCAL_SERVER_HOST + ':' + serverAddress.port + '/changelog',
         windowId: event.sender.id,
         multiAccount: gWindow?.multiAccount,
         hash: this._hash,
