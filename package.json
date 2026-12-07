@@ -4,7 +4,7 @@
   "private": true,
   "version": "3.0.0-rc.12",
   "description": "Play Dofus Touch on Linux/OS X/Window",
-  "homepage": "https://github.com/prixe/lindo",
+  "homepage": "https://github.com/Diego-munoz-hormazabal/emulador_game",
   "author": "Zenoxs <amaury.civier@gmail.com>",
   "license": "GPL-3.0",
   "main": "dist/main/index.cjs",
