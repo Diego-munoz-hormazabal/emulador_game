@@ -1,51 +1,35 @@
 import { GameMultiAccountSnapshot, IPCEvents, RootStore } from '@lindo/shared'
 import { ipcMain, safeStorage } from 'electron'
-import crypto from 'crypto-js'
 import * as argon2 from 'argon2'
 import ElectronStore from 'electron-store'
 import { onSnapshot } from 'mobx-state-tree'
 import { UnlockWindow } from './windows'
 import { logger } from './logger'
+import { decrypt, deriveKey, encrypt, generateSalt, hashPassword, isLegacy, legacyDecrypt } from './secure-crypto'
 
 interface MultiAccountStore {
-  masterPassword: string
-  isEncrypted: boolean
-}
-
-interface MultiAccountStore {
+  // argon2 hash of the master password (wrapped by the OS keychain when available)
   masterPassword: string
   useSecureStorage: boolean
+  // encrypted GameMultiAccount snapshot
   multiAccountState: string
+  // salt for deriving the encryption key from the master password (base64)
+  encryptionSalt: string
 }
 
 export class MultiAccount {
   private _store = new ElectronStore<MultiAccountStore>()
   private _rootStore: RootStore
-  private _masterPassword?: string
-
-  private static _encrypt(input: string, password?: string): string {
-    if (password) {
-      const encJson = crypto.AES.encrypt(input, password).toString()
-      return crypto.enc.Base64.stringify(crypto.enc.Utf8.parse(encJson))
-    }
-    throw new Error('Master password is not configured')
-  }
-
-  private static _decrypt(input: string, password?: string): string {
-    if (password) {
-      const decData = crypto.enc.Base64.parse(input).toString(crypto.enc.Utf8)
-      return crypto.AES.decrypt(decData, password).toString(crypto.enc.Utf8)
-    }
-    throw new Error('Master password is not configured')
-  }
+  // only the derived key is kept in memory, never the master password itself
+  private _key?: Buffer
 
   constructor(rootStore: RootStore) {
     this._rootStore = rootStore
 
     onSnapshot(rootStore.optionStore.gameMultiAccount, (snapshot) => {
-      if (!rootStore.optionStore.gameMultiAccount.locked && this._masterPassword) {
+      if (!rootStore.optionStore.gameMultiAccount.locked && this._key) {
         logger.debug('Multi-account is unlocked, gonna encrypt the store')
-        this._encryptAndSaveState(snapshot, this._masterPassword)
+        this._encryptAndSaveState(snapshot, this._key)
       }
     })
 
@@ -66,11 +50,11 @@ export class MultiAccount {
     })
 
     ipcMain.handle(IPCEvents.DECRYPT_CHARACTER_PASSWORD, (event, input: string) => {
-      return MultiAccount._decrypt(input, this._masterPassword)
+      return decrypt(input, this._requireKey())
     })
 
     ipcMain.handle(IPCEvents.ENCRYPT_CHARACTER_PASSWORD, (event, input: string) => {
-      return MultiAccount._encrypt(input, this._masterPassword)
+      return encrypt(input, this._requireKey())
     })
 
     ipcMain.handle(IPCEvents.UNLOCK_APPLICATION, async (event, masterPassword: string) => {
@@ -108,39 +92,42 @@ export class MultiAccount {
     return selectTeamId
   }
 
+  private _requireKey(): Buffer {
+    if (!this._key) throw new Error('Master password is not configured')
+    return this._key
+  }
+
   private async _removeMasterPassword(): Promise<void> {
     this._store.delete('masterPassword')
     this._store.delete('multiAccountState')
     this._store.delete('useSecureStorage')
-    this._masterPassword = undefined
+    this._store.delete('encryptionSalt')
+    this._key = undefined
     this._rootStore.optionStore.restoreGameMultiAccount({})
   }
 
   private async _changeMasterPassword(masterPassword: string, oldPassword: string): Promise<boolean> {
-    if (await this._checkMasterPassword(oldPassword)) {
-      // decrypt state with the old password
-      const encryptedState = this._store.get('multiAccountState')
-      const strState = MultiAccount._decrypt(encryptedState, oldPassword)
-      const state: GameMultiAccountSnapshot = JSON.parse(strState)
-      const stateWithNewPassword: GameMultiAccountSnapshot = {
-        ...state,
-        characters: state.characters.map((character) => {
-          return {
-            ...character,
-            password: MultiAccount._encrypt(MultiAccount._decrypt(character.password, oldPassword), masterPassword)
-          }
-        })
-      }
-      this._saveMasterPassword(masterPassword)
-      this._encryptAndSaveState(stateWithNewPassword, masterPassword)
-      return true
-    }
-    return false
+    if (!(await this._checkMasterPassword(oldPassword))) return false
+
+    const oldKey = await this._deriveStoredKey(oldPassword)
+    const state = this._readState(oldPassword, oldKey)
+
+    // switch to the new password (new salt, new key) and re-encrypt everything
+    await this._saveMasterPassword(masterPassword)
+    const newKey = this._requireKey()
+    const reEncrypted = this._reEncryptCharacters(
+      state,
+      (value) => (isLegacy(value) ? legacyDecrypt(value, oldPassword) : decrypt(value, oldKey)),
+      newKey
+    )
+    this._encryptAndSaveState(reEncrypted, newKey)
+    this._restoreState(reEncrypted)
+    return true
   }
 
   private async _saveMasterPassword(masterPassword: string): Promise<void> {
     const isEncryptionAvailable = await safeStorage.isEncryptionAvailable()
-    let encryptedPassword = await argon2.hash(masterPassword)
+    let encryptedPassword = await hashPassword(masterPassword)
     if (!isEncryptionAvailable) {
       logger.warn('Safe storage is not available, warn multi-account will use non secure storage')
       this._store.set('useSecureStorage', false)
@@ -150,7 +137,11 @@ export class MultiAccount {
       this._store.set('useSecureStorage', true)
     }
     this._store.set('masterPassword', encryptedPassword)
-    this._masterPassword = masterPassword
+
+    const salt = generateSalt()
+    this._store.set('encryptionSalt', salt.toString('base64'))
+    this._key = await deriveKey(masterPassword, salt)
+
     this._rootStore.optionStore.gameMultiAccount.setConfigured(true)
     this._rootStore.optionStore.gameMultiAccount.unlock()
   }
@@ -170,27 +161,73 @@ export class MultiAccount {
     return argon2.verify(hashedPassword, input)
   }
 
-  private _encryptAndSaveState(snapshot: GameMultiAccountSnapshot, password: string): void {
-    const encryptedState = MultiAccount._encrypt(JSON.stringify(snapshot), password)
-    this._store.set('multiAccountState', encryptedState)
+  /** Key for the stored salt; installs from before the migration get a fresh salt. */
+  private async _deriveStoredKey(masterPassword: string): Promise<Buffer> {
+    let saltB64 = this._store.get('encryptionSalt')
+    if (!saltB64) {
+      saltB64 = generateSalt().toString('base64')
+      this._store.set('encryptionSalt', saltB64)
+    }
+    return deriveKey(masterPassword, Buffer.from(saltB64, 'base64'))
+  }
+
+  private _readState(masterPassword: string, key: Buffer): GameMultiAccountSnapshot | undefined {
+    const encryptedState = this._store.get('multiAccountState')
+    if (!encryptedState) return undefined
+    const json = isLegacy(encryptedState) ? legacyDecrypt(encryptedState, masterPassword) : decrypt(encryptedState, key)
+    return JSON.parse(json)
+  }
+
+  private _reEncryptCharacters(
+    state: GameMultiAccountSnapshot | undefined,
+    decryptOld: (value: string) => string,
+    key: Buffer
+  ): GameMultiAccountSnapshot | undefined {
+    if (!state) return undefined
+    return {
+      ...state,
+      characters: state.characters.map((character) => ({
+        ...character,
+        password: encrypt(decryptOld(character.password), key)
+      }))
+    }
+  }
+
+  private _restoreState(state: GameMultiAccountSnapshot | undefined) {
+    if (state) this._rootStore.optionStore.restoreGameMultiAccount(state)
+    this._rootStore.optionStore.gameMultiAccount.setConfigured(true)
+    this._rootStore.optionStore.gameMultiAccount.unlock()
+  }
+
+  private _encryptAndSaveState(snapshot: GameMultiAccountSnapshot | undefined, key: Buffer): void {
+    if (!snapshot) return
+    this._store.set('multiAccountState', encrypt(JSON.stringify(snapshot), key))
   }
 
   private async _unlockApplication(masterPassword: string): Promise<boolean> {
     const passwordOk = await this._checkMasterPassword(masterPassword)
-    if (passwordOk) {
-      this._masterPassword = masterPassword
+    if (!passwordOk) return false
 
-      const encryptedState = this._store.get('multiAccountState')
-      if (encryptedState) {
-        logger.debug('Multi-account is unlocked, gonna decrypt the store')
-        const decrypted = MultiAccount._decrypt(encryptedState, masterPassword)
-        const multiAccountState = JSON.parse(decrypted)
-        this._rootStore.optionStore.restoreGameMultiAccount(multiAccountState)
-        this._rootStore.optionStore.gameMultiAccount.setConfigured(true)
-      }
+    const key = await this._deriveStoredKey(masterPassword)
+    const encryptedState = this._store.get('multiAccountState')
+    let state = this._readState(masterPassword, key)
 
-      this._rootStore.optionStore.gameMultiAccount.unlock()
+    // migrate data written by the old crypto-js scheme
+    const needsMigration =
+      (encryptedState && isLegacy(encryptedState)) || state?.characters.some((c) => isLegacy(c.password))
+    if (state && needsMigration) {
+      logger.info('Multi-account -> migrating stored passwords to argon2id + AES-256-GCM')
+      state = this._reEncryptCharacters(
+        state,
+        (value) => (isLegacy(value) ? legacyDecrypt(value, masterPassword) : decrypt(value, key)),
+        key
+      )
+      this._encryptAndSaveState(state, key)
     }
-    return passwordOk
+
+    this._key = key
+    logger.debug('Multi-account is unlocked')
+    this._restoreState(state)
+    return true
   }
 }
