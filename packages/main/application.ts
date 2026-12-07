@@ -272,14 +272,6 @@ export class Application {
       }
     })
 
-    // The game base (keymaster2.js) calls this with the app hash. Upstream
-    // forwarded it to lindo-app.com/api/stats/stats.php; we answer locally so
-    // nothing leaves the machine.
-    ipcMain.handle(IPCEvents.FETCH_GAME_CONTEXT, () => {
-      logger.debug('Application -> FETCH_GAME_CONTEXT')
-      return true
-    })
-
     ipcMain.on(IPCEvents.AUDIO_MUTE_WINDOW, (event, value) => {
       logger.debug('Application -> AUDIO_MUTE_WINDOW')
       const gWindow = this._gWindows.find((gWindow) => gWindow.id === event.sender.id)

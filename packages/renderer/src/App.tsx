@@ -40,8 +40,6 @@ export const App = () => {
     if (rootStore && gameContext) {
       // display window
       window.lindoAPI.appReadyToShow()
-
-      window.key = gameContext[atob('aGFzaA==') as never]
     }
   }, [rootStore, gameContext])
 
