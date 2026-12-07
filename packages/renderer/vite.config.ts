@@ -81,7 +81,8 @@ export default defineConfig({
  * @see https://github.com/caoxiemeihao/electron-vue-vite/issues/52
  */
 export function electron(entries: Parameters<typeof optimizer>[0] = {}): Plugin {
-  const builtins = builtinModules.filter((t) => !t.startsWith('_'))
+  // Newer Node versions list prefix-only builtins (e.g. 'node:test'); ':' is invalid in Windows paths
+  const builtins = builtinModules.filter((t) => !t.startsWith('_') && !t.includes(':'))
 
   /**
    * @see https://github.com/caoxiemeihao/vite-plugins/tree/main/packages/resolve#readme
