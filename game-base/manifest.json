@@ -2,7 +2,7 @@
   "files": {
     "fixes.js": {
       "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/fixes.js",
-      "version": "1.4.5"
+      "version": "1.4.6"
     },
     "fixes.css": {
       "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/fixes.css",
@@ -18,11 +18,7 @@
     },
     "keymaster2.js": {
       "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/keymaster2.js",
-      "version": "1.0.1"
-    },
-    "icon.png": {
-      "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/icon.png",
-      "version": "1.0.0"
+      "version": "1.0.2"
     }
   }
 }
