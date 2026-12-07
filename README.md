@@ -1,11 +1,13 @@
 # Lindo
 
-[![Build & Publish](https://github.com/prixe/lindo/actions/workflows/build.yml/badge.svg)](https://github.com/prixe/lindo/actions/workflows/build.yml)
-[![Current release](https://badgen.net/github/release/prixe/lindo)](https://github.com/prixe/lindo/releases/latest)
-[![Compatible os](https://badgen.net/badge/os/windows%20%7C%20macOS%20%7C%20linux/black)](https://github.com/prixe/lindo/releases/latest)
+> Repositorio independiente basado en [Lindo](https://github.com/prixe/lindo) (commit `b7233eb`), distribuido bajo la misma licencia GPL-3.0. Todo el mérito del código original pertenece a sus autores y colaboradores.
+
+[![Build & Publish](https://github.com/Diego-munoz-hormazabal/emulador_game/actions/workflows/build.yml/badge.svg)](https://github.com/Diego-munoz-hormazabal/emulador_game/actions/workflows/build.yml)
+[![Current release](https://badgen.net/github/release/Diego-munoz-hormazabal/emulador_game)](https://github.com/Diego-munoz-hormazabal/emulador_game/releases/latest)
+[![Compatible os](https://badgen.net/badge/os/windows%20%7C%20macOS%20%7C%20linux/black)](https://github.com/Diego-munoz-hormazabal/emulador_game/releases/latest)
 [![Minimum node](https://img.shields.io/badge/node-%3E%3D%2016.0.0-green.svg)]()
-[![Github All Releases](https://img.shields.io/github/downloads/prixe/lindo/total.svg)](https://github.com/prixe/lindo/releases)
-[![Contributors](https://img.shields.io/github/contributors/prixe/lindo.svg)](https://github.com/prixe/lindo/graphs/contributors)
+[![Github All Releases](https://img.shields.io/github/downloads/Diego-munoz-hormazabal/emulador_game/total.svg)](https://github.com/Diego-munoz-hormazabal/emulador_game/releases)
+[![Contributors](https://img.shields.io/github/contributors/Diego-munoz-hormazabal/emulador_game.svg)](https://github.com/Diego-munoz-hormazabal/emulador_game/graphs/contributors)
 [![Website lindo-app.com](https://img.shields.io/website-up-down-green-red/http/shields.io.svg)](https://lindo-app.com)
 
 ![Lindo in game screenshot](./screenshots/lindo-ingame.png)
@@ -53,7 +55,7 @@ Lindo No-Emu works on :
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Installation
-Download the latest version of Lindo No-Emu from [Github](https://github.com/prixe/lindo/releases/latest) for your platform.
+Download the latest version of Lindo No-Emu from [Github](https://github.com/Diego-munoz-hormazabal/emulador_game/releases/latest) for your platform.
 
 - Windows
   - `Lindo.${version}.exe` : Portable executable version 
@@ -80,8 +82,8 @@ $ xattr -d com.apple.quarantine /Applications/Lindo.app
 
 ## Install the project
 ```sh
-$ git clone https://github.com/prixe/lindo.git
-$ cd lindo
+$ git clone https://github.com/Diego-munoz-hormazabal/emulador_game.git
+$ cd emulador_game
 # install dependencies
 $ yarn install
 ```
@@ -148,7 +150,7 @@ Once `dev` or `build` npm-script is executed, the `dist` folder will be generate
 
 ### How to help ?
 You can contact a senior developer of the project as [Clover](https://github.com/Clover-Lindo) or [Zenoxs](https://github.com/zenoxs).
-Then you can create a pull request to add or fix features, you can also submit improvement idea or bug issue in the [issues section](https://github.com/prixe/lindo/issues).
+Then you can create a pull request to add or fix features, you can also submit improvement idea or bug issue in the [issues section](https://github.com/Diego-munoz-hormazabal/emulador_game/issues).
 
 ### Generate the Table of Content
 If you edit the README.MD you wanna update the table of contents you can easily achieve it by using this command :
