@@ -230,7 +230,7 @@ export class ShowResourcesMod extends Mod {
     this.data.forEach((resource) => {
       let item = '<div class="resource-item"> <div>'
 
-      resource.getIcon().forEach((icon) => {
+      resource.getIcon(this.wGame.Config.assetsUrl).forEach((icon) => {
         item += `<img src="${icon}" alt=""/>`
       })
 

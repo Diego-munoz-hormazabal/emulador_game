@@ -186,7 +186,7 @@ export class NotificationsMod extends Mod {
 
         if (this._ressourcesKnow[id] == null) {
           // TODO: type the response body
-          const res = await axios.post('https://proxyconnection.touch.dofus.com/data/map?lang=fr&v=1.49.9', {
+          const res = await axios.post(this.wGame.Config.dataUrl + '/data/map?lang=fr', {
             class: 'Items',
             ids: [id]
           })

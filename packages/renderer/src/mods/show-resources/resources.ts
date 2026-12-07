@@ -19,23 +19,17 @@ export class Resources {
     return this.getCountOfRessourcesCanBeUsed() + '/' + this.getTotalCount()
   }
 
-  public getIcon(): Array<string> {
+  public getIcon(assetsUrl: string): Array<string> {
     const iconId = iconIdByTypeId[this.typeId]
     const result: Array<string> = []
 
     if (iconId === undefined) {
       result.push('./assets/ui/icons/fail.png')
     } else if (typeof iconId === 'string') {
-      result.push(
-        'https://dofustouch.cdn.ankama.com/assets/2.34.8_kbu_6h45kmUJaqYJSzE(uwaos..pYYKs/gfx/items/' + iconId + '.png'
-      )
+      result.push(assetsUrl + '/gfx/items/' + iconId + '.png')
     } else {
       iconId.forEach((iconId: string) => {
-        result.push(
-          'https://dofustouch.cdn.ankama.com/assets/2.34.8_kbu_6h45kmUJaqYJSzE(uwaos..pYYKs/gfx/items/' +
-            iconId +
-            '.png'
-        )
+        result.push(assetsUrl + '/gfx/items/' + iconId + '.png')
       })
     }
 
