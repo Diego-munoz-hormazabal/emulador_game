@@ -32,7 +32,7 @@ window.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.send(IPCEvents.TOGGLE_MAXIMIZE_WINDOW)
   })
 
-  titleBar.updateTitle('Lindo')
+  titleBar.updateTitle('Bonito')
   const lindoTitleBar: LindoTitleBar = {
     updateTitle: (title: string) => titleBar.updateTitle(title),
     height: titlebarRef.clientHeight + 'px'

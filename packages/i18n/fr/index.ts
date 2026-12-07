@@ -4,9 +4,9 @@ const fr: Translation = {
   main: {
     updater: {
       title: 'Nouvelle version disponible {version}',
-      message: 'Une nouvelle version ({version}) de Lindo est disponible. Voulez-vous télécharger la mise à jour?',
+      message: 'Une nouvelle version ({version}) de Bonito est disponible. Voulez-vous télécharger la mise à jour?',
       messageRequired:
-        'Une nouvelle version ({version}) obligatoire de Lindo est disponible, vous pouvez la télécharger sur GitHub.',
+        'Une nouvelle version ({version}) obligatoire de Bonito est disponible, vous pouvez la télécharger sur GitHub.',
       download: 'Télécharger',
       ignore: 'Ignorer'
     },
@@ -66,7 +66,7 @@ const fr: Translation = {
   window: {
     main: {
       tabsOverflow: {
-        text: 'Lindo ne garantit pas le support de plus de 6 onglets par fenêtre, vous pouvez cependant ouvrir une autre fenêtre ou bien continuer au risque de bugs !'
+        text: 'Bonito ne garantit pas le support de plus de 6 onglets par fenêtre, vous pouvez cependant ouvrir une autre fenêtre ou bien continuer au risque de bugs !'
       }
     },
     changelog: {
@@ -83,16 +83,16 @@ const fr: Translation = {
       skip: 'Passer'
     },
     updateGame: {
-      title: 'Mise à jour de Lindo',
+      title: 'Mise à jour de Bonito',
       step0: 'Préparation de la mise à jours..',
       step1: 'Étape 1 : Téléchargement des fichiers de Dofus',
-      step2: 'Étape 2 : Téléchargement des patchs Lindo',
+      step2: 'Étape 2 : Téléchargement des patchs Bonito',
       step3: 'Étape 3 : Résolution des versions',
       step4: 'Étape 4 : Application des patchs',
       step5: 'Étape 5 : Écriture des fichiers modifiés',
       step6: 'Étape 6 : Suppression des anciens fichiers',
       step7: 'Étape 7 : Finalisation',
-      step8: 'Étape 8 : Lancement de Lindo..',
+      step8: 'Étape 8 : Lancement de Bonito..',
       information: {
         search: 'Recherche de mises à jour...',
         error: "Impossible d'effectuer la mise à jour ! Veuillez réessayer ultérieurement",
@@ -270,7 +270,7 @@ const fr: Translation = {
       title: 'Multi Compte',
       enable: 'Activer le multi compte avec motre mot de passe maître',
       notConfigured:
-        'Pour utiliser cette fonctionnalité, un mot de passe doit être configuré. Il sera utilisé afin de démarrer Lindo avec les automatismes du multi-compte.',
+        'Pour utiliser cette fonctionnalité, un mot de passe doit être configuré. Il sera utilisé afin de démarrer Bonito avec les automatismes du multi-compte.',
       configurePassword: 'Configurer le mot de passe',
       addCharacter: 'Ajouter un personnage',
       newTeam: 'Nouvelle équipe',
@@ -334,7 +334,7 @@ const fr: Translation = {
         reddit: 'Reddit (forum)',
         changelog: 'Notes de version'
       },
-      text0: 'Lindo est un logiciel open-source vous permettant de jouer à DOFUS Touch depuis votre ordinateur.',
+      text0: 'Bonito est un logiciel open-source vous permettant de jouer à DOFUS Touch depuis votre ordinateur.',
       text1:
         'Contrairement à un émulateur Android, le code est directement interprété par votre ordinateur, ce qui rend sa lecture plus rapide et vous permet donc de jouer à DOFUS Touch en profitant pleinement des performances de votre ordinateur !',
       text2:

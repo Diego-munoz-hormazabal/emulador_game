@@ -4,8 +4,8 @@ const en: BaseTranslation = {
   main: {
     updater: {
       title: 'New version available {version: string}',
-      message: 'A new version ({version: string}) of Lindo is available. Do you want to update?',
-      messageRequired: 'A required update ({version: string}) of Lindo is available, you must download it on GitHub.',
+      message: 'A new version ({version: string}) of Bonito is available. Do you want to update?',
+      messageRequired: 'A required update ({version: string}) of Bonito is available, you must download it on GitHub.',
       download: 'Download',
       ignore: 'Ignore'
     },
@@ -65,7 +65,7 @@ const en: BaseTranslation = {
   window: {
     main: {
       tabsOverflow: {
-        text: "Lindo doesn't support more than 6 tab per window, above that it can be laggy and buggy. But you can open a new window and it will be working just fine."
+        text: "Bonito doesn't support more than 6 tab per window, above that it can be laggy and buggy. But you can open a new window and it will be working just fine."
       }
     },
     changelog: {
@@ -82,16 +82,16 @@ const en: BaseTranslation = {
       skip: 'Skip'
     },
     updateGame: {
-      title: 'Lindo update',
+      title: 'Bonito update',
       step0: 'Preparing update..',
       step1: 'Step 1 : Downloading Dofus files',
-      step2: 'Step 2 : Lindo patch download',
+      step2: 'Step 2 : Bonito patch download',
       step3: 'Step 3 : Version resolution',
       step4: 'Step 4 : Applying the patches',
       step5: 'Step 5 : Writing modified files',
       step6: 'Step 6 : Delete old files',
       step7: 'Step 7 : Finalization',
-      step8: 'Step 8 : Launch of Lindo..',
+      step8: 'Step 8 : Launch of Bonito..',
       information: {
         search: 'Looking for updates...',
         error: "Can't download the update ! Please try again later",
@@ -269,7 +269,7 @@ const en: BaseTranslation = {
       title: 'Multi Account',
       enable: 'Enable the multi account with your master password',
       notConfigured:
-        'To use this feature, a password must be configured. It will be used to start Lindo with multi-account automation.',
+        'To use this feature, a password must be configured. It will be used to start Bonito with multi-account automation.',
       configurePassword: 'Configure password',
       addCharacter: 'Add Character',
       newTeam: 'New Team',
@@ -333,7 +333,7 @@ const en: BaseTranslation = {
         reddit: 'Reddit (forum)',
         changelog: 'Release notes'
       },
-      text0: 'Lindo is an open-source software that allows you to play DOFUS Touch from your computer.',
+      text0: 'Bonito is an open-source software that allows you to play DOFUS Touch from your computer.',
       text1:
         'Unlike an Android emulator, the code is directly interpreted by your computer, which makes it faster so you can play DOFUS Touch with the full performance of your computer !',
       text2:

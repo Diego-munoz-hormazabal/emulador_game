@@ -59,7 +59,7 @@ export class GameWindow extends (EventEmitter as new () => TypedEmitter<GameWind
       show: false,
       resizable: true,
       frame: platform() !== 'linux',
-      title: 'Lindo',
+      title: 'Bonito',
       fullscreenable: true,
       fullscreen: this._store.optionStore.window.fullScreen,
       width: this._store.optionStore.window.resolution.width,

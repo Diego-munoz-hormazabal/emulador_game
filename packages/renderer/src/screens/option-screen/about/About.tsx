@@ -16,7 +16,7 @@ export const About = () => {
         <>
           <Box sx={{ p: 2, flexGrow: 1, flex: 1 }}>
             <Typography variant='h5' component='h2' gutterBottom>
-              Lindo {appStore.lindoVersion}
+              Bonito {appStore.lindoVersion}
             </Typography>
             <Typography>
               <>

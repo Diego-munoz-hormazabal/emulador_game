@@ -23,12 +23,12 @@ type RootTranslation = {
 			 */
 			title: RequiredParams<'version'>
 			/**
-			 * A new version ({version}) of Lindo is available. Do you want to update?
+			 * A new version ({version}) of Bonito is available. Do you want to update?
 			 * @param {string} version
 			 */
 			message: RequiredParams<'version'>
 			/**
-			 * A required update ({version}) of Lindo is available, you must download it on GitHub.
+			 * A required update ({version}) of Bonito is available, you must download it on GitHub.
 			 * @param {string} version
 			 */
 			messageRequired: RequiredParams<'version'>
@@ -209,7 +209,7 @@ type RootTranslation = {
 		main: {
 			tabsOverflow: {
 				/**
-				 * Lindo doesn't support more than 6 tab per window, above that it can be laggy and buggy. But you can open a new window and it will be working just fine.
+				 * Bonito doesn't support more than 6 tab per window, above that it can be laggy and buggy. But you can open a new window and it will be working just fine.
 				 */
 				text: string
 			}
@@ -256,7 +256,7 @@ type RootTranslation = {
 		}
 		updateGame: {
 			/**
-			 * Lindo update
+			 * Bonito update
 			 */
 			title: string
 			/**
@@ -268,7 +268,7 @@ type RootTranslation = {
 			 */
 			step1: string
 			/**
-			 * Step 2 : Lindo patch download
+			 * Step 2 : Bonito patch download
 			 */
 			step2: string
 			/**
@@ -292,7 +292,7 @@ type RootTranslation = {
 			 */
 			step7: string
 			/**
-			 * Step 8 : Launch of Lindo..
+			 * Step 8 : Launch of Bonito..
 			 */
 			step8: string
 			information: {
@@ -839,7 +839,7 @@ type RootTranslation = {
 			 */
 			enable: string
 			/**
-			 * To use this feature, a password must be configured. It will be used to start Lindo with multi-account automation.
+			 * To use this feature, a password must be configured. It will be used to start Bonito with multi-account automation.
 			 */
 			notConfigured: string
 			/**
@@ -1031,7 +1031,7 @@ type RootTranslation = {
 				changelog: string
 			}
 			/**
-			 * Lindo is an open-source software that allows you to play DOFUS Touch from your computer.
+			 * Bonito is an open-source software that allows you to play DOFUS Touch from your computer.
 			 */
 			text0: string
 			/**
@@ -1102,11 +1102,11 @@ export type TranslationFunctions = {
 			 */
 			title: (arg: { version: string }) => LocalizedString
 			/**
-			 * A new version ({version}) of Lindo is available. Do you want to update?
+			 * A new version ({version}) of Bonito is available. Do you want to update?
 			 */
 			message: (arg: { version: string }) => LocalizedString
 			/**
-			 * A required update ({version}) of Lindo is available, you must download it on GitHub.
+			 * A required update ({version}) of Bonito is available, you must download it on GitHub.
 			 */
 			messageRequired: (arg: { version: string }) => LocalizedString
 			/**
@@ -1283,7 +1283,7 @@ export type TranslationFunctions = {
 		main: {
 			tabsOverflow: {
 				/**
-				 * Lindo doesn't support more than 6 tab per window, above that it can be laggy and buggy. But you can open a new window and it will be working just fine.
+				 * Bonito doesn't support more than 6 tab per window, above that it can be laggy and buggy. But you can open a new window and it will be working just fine.
 				 */
 				text: () => LocalizedString
 			}
@@ -1330,7 +1330,7 @@ export type TranslationFunctions = {
 		}
 		updateGame: {
 			/**
-			 * Lindo update
+			 * Bonito update
 			 */
 			title: () => LocalizedString
 			/**
@@ -1342,7 +1342,7 @@ export type TranslationFunctions = {
 			 */
 			step1: () => LocalizedString
 			/**
-			 * Step 2 : Lindo patch download
+			 * Step 2 : Bonito patch download
 			 */
 			step2: () => LocalizedString
 			/**
@@ -1366,7 +1366,7 @@ export type TranslationFunctions = {
 			 */
 			step7: () => LocalizedString
 			/**
-			 * Step 8 : Launch of Lindo..
+			 * Step 8 : Launch of Bonito..
 			 */
 			step8: () => LocalizedString
 			information: {
@@ -1910,7 +1910,7 @@ export type TranslationFunctions = {
 			 */
 			enable: () => LocalizedString
 			/**
-			 * To use this feature, a password must be configured. It will be used to start Lindo with multi-account automation.
+			 * To use this feature, a password must be configured. It will be used to start Bonito with multi-account automation.
 			 */
 			notConfigured: () => LocalizedString
 			/**
@@ -2100,7 +2100,7 @@ export type TranslationFunctions = {
 				changelog: () => LocalizedString
 			}
 			/**
-			 * Lindo is an open-source software that allows you to play DOFUS Touch from your computer.
+			 * Bonito is an open-source software that allows you to play DOFUS Touch from your computer.
 			 */
 			text0: () => LocalizedString
 			/**

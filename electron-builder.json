@@ -1,6 +1,6 @@
 {
-  "appId": "com.lindo.app",
-  "productName": "Lindo",
+  "appId": "com.bonito.app",
+  "productName": "Bonito",
   "copyright": "Copyright © 2022 Zenox, Prixe",
   "asar": true,
   "directories": {
@@ -67,10 +67,10 @@
     "category": "public.app-category.games"
   },
   "linux": {
-    "executableName": "Lindo",
-    "description": "Lindo Client for Linux",
+    "executableName": "Bonito",
+    "description": "Bonito, Dofus Touch client for Linux",
     "icon": "resources/icons",
-    "desktop": "resources/lindo.desktop",
+    "desktop": "resources/bonito.desktop",
     "target": [
       {
         "target": "AppImage",
@@ -97,6 +97,6 @@
     "mimeTypes": [
       "application/x-binary"
     ],
-    "maintainer": "Prixe"
+    "maintainer": "Diego-munoz-hormazabal"
   }
 }

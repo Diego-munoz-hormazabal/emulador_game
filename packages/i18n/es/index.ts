@@ -4,9 +4,9 @@ const es: Translation = {
   main: {
     updater: {
       title: 'Nueva versión disponible {version}',
-      message: 'Una nueva version ({version}) de Lindo esta disponible. ¿Quieres descargar la actualización?',
+      message: 'Una nueva version ({version}) de Bonito esta disponible. ¿Quieres descargar la actualización?',
       messageRequired:
-        'Está disponible una nueva versión ({version}) obligatoria de Lindo, puedes descárgarla en GitHub.',
+        'Está disponible una nueva versión ({version}) obligatoria de Bonito, puedes descárgarla en GitHub.',
       download: 'Descárgarla.',
       ignore: 'Ignorar'
     },
@@ -66,7 +66,7 @@ const es: Translation = {
   window: {
     main: {
       tabsOverflow: {
-        text: '"Lindo no admite más de 6 pestañas por ventana, al abrir una pestaña adicional puede ocasionar errores y bugs. Pero puede abrir una nueva ventana y funcionará bien".'
+        text: '"Bonito no admite más de 6 pestañas por ventana, al abrir una pestaña adicional puede ocasionar errores y bugs. Pero puede abrir una nueva ventana y funcionará bien".'
       }
     },
     changelog: {
@@ -83,16 +83,16 @@ const es: Translation = {
       skip: 'Saltar'
     },
     updateGame: {
-      title: 'Actualización de Lindo',
+      title: 'Actualización de Bonito',
       step0: 'Preparando actualización..',
       step1: 'Paso 1: Descarga de archivos Dofus',
-      step2: 'Paso 2: Descarga los parches Lindo',
+      step2: 'Paso 2: Descarga los parches Bonito',
       step3: 'Paso 3: Resolución de la versión',
       step4: 'Paso 4: Aplicando parches',
       step5: 'Paso 5: Escribiendo archivos modificados',
       step6: 'Paso 6: Eliminar archivos antiguos',
       step7: 'Paso 7: Finalizando',
-      step8: 'Paso 8 : Iniciando Lindo..',
+      step8: 'Paso 8 : Iniciando Bonito..',
       information: {
         search: 'Comprobando actualizaciones...',
         error: '¡No se puede descargar la actualización! Vuelva a intentarlo más tarde',
@@ -269,7 +269,7 @@ const es: Translation = {
       title: 'Cuenta Múltiple',
       enable: 'Habilite la cuenta múltiple con su contraseña maestra',
       notConfigured:
-        'Para utilizar esta función, se debe configurar una contraseña. Se utilizará para iniciar Lindo con las automatizaciones multicuenta.',
+        'Para utilizar esta función, se debe configurar una contraseña. Se utilizará para iniciar Bonito con las automatizaciones multicuenta.',
       configurePassword: 'Configurar contraseña',
       addCharacter: 'Agregar personaje',
       newTeam: 'Nuevo Team',
@@ -333,7 +333,7 @@ const es: Translation = {
         reddit: 'Reddit (foro)',
         changelog: 'Registro de cambios'
       },
-      text0: 'Lindo es un software de código abierto que te permite jugar DOFUS Touch desde tu computador.',
+      text0: 'Bonito es un software de código abierto que te permite jugar DOFUS Touch desde tu computador.',
       text1:
         'A diferencia de un emulador de Android, el código es interpretado directamente por tu computador, lo que agiliza la lectura y te permite jugar a DOFUS Touch aprovechando al máximo el rendimiento de tu ordenador!',
       text2:

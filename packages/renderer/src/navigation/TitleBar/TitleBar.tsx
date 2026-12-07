@@ -10,7 +10,7 @@ export const TitleBar = () => {
       sx={{ width: '100vw', height: TITLE_BAR_HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       className={styles['title-bar']}
     >
-      <Typography>Lindo</Typography>
+      <Typography>Bonito</Typography>
     </Box>
   )
 }

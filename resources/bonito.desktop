@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Lindo
+Name=Bonito
 Comment=Dofus Touch Desktop Client
-Exec="/opt/Lindo/Lindo" %U
-Icon=/opt/Lindo/resources/icon.png
+Exec="/opt/Bonito/Bonito" %U
+Icon=/opt/Bonito/resources/icon.png
 Terminal=false
 Type=Application
 Categories=Game;

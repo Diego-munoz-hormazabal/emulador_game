@@ -1,6 +1,6 @@
-# Lindo
+# Bonito
 
-> Repositorio independiente basado en [Lindo](https://github.com/prixe/lindo) (commit `b7233eb`), distribuido bajo la misma licencia GPL-3.0. Todo el mérito del código original pertenece a sus autores y colaboradores.
+> **Bonito** es un repositorio independiente basado en [Lindo](https://github.com/prixe/lindo) (commit `b7233eb`), distribuido bajo la misma licencia GPL-3.0. Todo el mérito del código original pertenece a sus autores y colaboradores.
 
 [![Build & Publish](https://github.com/Diego-munoz-hormazabal/emulador_game/actions/workflows/build.yml/badge.svg)](https://github.com/Diego-munoz-hormazabal/emulador_game/actions/workflows/build.yml)
 [![Current release](https://badgen.net/github/release/Diego-munoz-hormazabal/emulador_game)](https://github.com/Diego-munoz-hormazabal/emulador_game/releases/latest)
@@ -28,10 +28,10 @@ We are also on Twitter, Telegram and Matrix if you want to get notified of new u
 
 **⚠️ Dofus Touch is the entire property of Ankama Games, and we are not affiliated with Ankama. None of the files hosted in this repository are under copyright: They come from Open Source projects, libraries, the original DofusTouch No-Emu created by Daniel & Thomas and the work of direct contributors. We do not intend to cause any harm to Ankama Games and will never take any revenue from this project.**
 
-**Keep in mind that Lindo doesn't officially respect the TOU (also known as CGU, Conditions Générales d'Utilisation in french) of Dofus Touch, use it at your own risk.**
+**Keep in mind that Bonito (like Lindo) doesn't officially respect the TOU (also known as CGU, Conditions Générales d'Utilisation in french) of Dofus Touch, use it at your own risk.**
 
 ## Supported Platform
-Lindo No-Emu works on :
+Bonito works on :
 - **Windows** 10 and newer (ia32/amd64/arm64)
 - **macOS** 10.9 and newer
 - **Linux** (Debian >= 9, Ubuntu >= 18) (amd64)
@@ -55,27 +55,27 @@ Lindo No-Emu works on :
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Installation
-Download the latest version of Lindo No-Emu from [Github](https://github.com/Diego-munoz-hormazabal/emulador_game/releases/latest) for your platform.
+Download the latest version of Bonito from [Github](https://github.com/Diego-munoz-hormazabal/emulador_game/releases/latest) for your platform.
 
 - Windows
-  - `Lindo.${version}.exe` : Portable executable version 
-  - `Lindo.Setup.${version}.exe` : Installer version
-  - `Lindo.${version}-win.zip` : Portable zip version
+  - `Bonito-${version}.exe` : Portable executable version 
+  - `Bonito-Setup-${version}.exe` : Installer version
+  - `Bonito-${version}-win.zip` : Portable zip version
 - MacOS
-  - `Lindo-${version}.dmg` : Version for intel mac
-  - `Lindo-${version}-arm64.dmg` : Version for arm mac (M1/M2) (see [Run the arm64 mac os version for M1/M2 processors](#run-the-arm64-mac-os-version-for-m1m2-processors))
+  - `Bonito-${version}.dmg` : Version for intel mac
+  - `Bonito-${version}-arm64.dmg` : Version for arm mac (M1/M2) (see [Run the arm64 mac os version for M1/M2 processors](#run-the-arm64-mac-os-version-for-m1m2-processors))
 - Linux
-  - `Lindo-${version}.AppImage` : AppImage version
-  - `lindo-${version}.tar.gz` : Portable tar.gz version
-  - `lindo_${version}_amd64.deb` : Debian version
+  - `Bonito-${version}.AppImage` : AppImage version
+  - `bonito-${version}.tar.gz` : Portable tar.gz version
+  - `bonito_${version}_amd64.deb` : Debian version
 
 # Issues
 ## Run the arm64 mac os version for M1/M2 processors
 ![Issue with arm64 build](./screenshots/arm64-issue.png)
-- Drop the **Lindo.app** into your `/Applications` folder
+- Drop the **Bonito.app** into your `/Applications` folder
 - Then open the `Terminal` application and run the following command:
 ```bash
-$ xattr -d com.apple.quarantine /Applications/Lindo.app
+$ xattr -d com.apple.quarantine /Applications/Bonito.app
 ```
 
 # Development
