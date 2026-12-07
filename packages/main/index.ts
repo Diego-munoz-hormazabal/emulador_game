@@ -3,6 +3,7 @@ import { Application } from './application'
 import { setupRootStore } from './store'
 import { setupTitlebar } from 'custom-electron-titlebar/main'
 import { logger } from './logger'
+import { setupSecurity } from './security'
 import { electronLocalshortcut } from '@hfelix/electron-localshortcut'
 import { getCurrentKeyboardLayout, getKeyMap } from 'native-keymap'
 
@@ -16,6 +17,9 @@ app.commandLine.appendSwitch('disable-background-timer-throttling')
 
 // more webgl and less black screen (default is probably 16, maybe...)
 app.commandLine.appendSwitch('max-active-webgl-contexts', '32')
+
+// permissions, navigation and <webview> restrictions (before any session exists)
+setupSecurity()
 
 electronLocalshortcut.setKeyboardLayout(getCurrentKeyboardLayout(), getKeyMap())
 

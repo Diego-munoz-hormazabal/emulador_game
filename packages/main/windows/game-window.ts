@@ -71,7 +71,7 @@ export class GameWindow extends (EventEmitter as new () => TypedEmitter<GameWind
         partition: 'persist:' + this._index,
         sandbox: false,
         allowRunningInsecureContent: true,
-        webviewTag: true,
+        webviewTag: false,
         webSecurity: false // require to load dofus files
       }
     })
