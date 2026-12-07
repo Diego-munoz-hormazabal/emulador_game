@@ -14,7 +14,7 @@ import getPort from 'get-port'
 import { Server } from 'http'
 import { observe } from 'mobx'
 import { AddressInfo } from 'net'
-import { APP_PATH, CHARACTER_IMAGES_PATH, GAME_PATH, LINDO_API } from './constants'
+import { APP_PATH, CHARACTER_IMAGES_PATH, GAME_PATH } from './constants'
 import fs from 'fs-extra'
 // @vite-ignore
 import originalFs from 'original-fs'
@@ -26,7 +26,6 @@ import path, { join } from 'path'
 import cors from 'cors'
 import { I18n } from './utils'
 import { logger, setupRendererLogger } from './logger'
-import axios from 'axios'
 import { Locales } from '@lindo/i18n'
 import { platform } from 'os'
 
@@ -273,14 +272,12 @@ export class Application {
       }
     })
 
-    ipcMain.handle(IPCEvents.FETCH_GAME_CONTEXT, (event, context: string) => {
+    // The game base (keymaster2.js) calls this with the app hash. Upstream
+    // forwarded it to lindo-app.com/api/stats/stats.php; we answer locally so
+    // nothing leaves the machine.
+    ipcMain.handle(IPCEvents.FETCH_GAME_CONTEXT, () => {
       logger.debug('Application -> FETCH_GAME_CONTEXT')
-      return axios
-        .post(LINDO_API + 'stats/stats.php', context)
-        .then((res) => {
-          return !!res.data
-        })
-        .catch(() => true)
+      return true
     })
 
     ipcMain.on(IPCEvents.AUDIO_MUTE_WINDOW, (event, value) => {
