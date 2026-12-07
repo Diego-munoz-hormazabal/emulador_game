@@ -1,23 +1,23 @@
 {
   "files": {
     "fixes.js": {
-      "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/fixes.js",
+      "filename": "https://raw.githubusercontent.com/Diego-munoz-hormazabal/emulador_game/main/game-base/fixes.js",
       "version": "1.4.6"
     },
     "fixes.css": {
-      "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/fixes.css",
+      "filename": "https://raw.githubusercontent.com/Diego-munoz-hormazabal/emulador_game/main/game-base/fixes.css",
       "version": "1.0.2"
     },
     "index.html": {
-      "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/index.html",
+      "filename": "https://raw.githubusercontent.com/Diego-munoz-hormazabal/emulador_game/main/game-base/index.html",
       "version": "1.2.4"
     },
     "regex.json": {
-      "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/regex.json?v=1.6.0",
+      "filename": "https://raw.githubusercontent.com/Diego-munoz-hormazabal/emulador_game/main/game-base/regex.json?v=1.6.0",
       "version": "1.6.0"
     },
     "keymaster2.js": {
-      "filename": "https://raw.githubusercontent.com/zenoxs/lindo-game-base/popup/keymaster2.js",
+      "filename": "https://raw.githubusercontent.com/Diego-munoz-hormazabal/emulador_game/main/game-base/keymaster2.js",
       "version": "1.0.2"
     }
   }
