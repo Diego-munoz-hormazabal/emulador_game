@@ -81,6 +81,14 @@ $ xattr -d com.apple.quarantine /Applications/Lindo.app
 # Development
 
 ## Install the project
+
+Requirements: Node.js 16 (used by CI, `>=14.17` per `package.json`) and Yarn 1.x.
+
+On Linux, the native module `native-keymap` needs the X11 development headers before `yarn install`:
+```sh
+$ sudo apt-get install -y build-essential libx11-dev libxkbfile-dev
+```
+
 ```sh
 $ git clone https://github.com/Diego-munoz-hormazabal/emulador_game.git
 $ cd emulador_game
