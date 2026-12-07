@@ -20,6 +20,7 @@ import fs from 'fs-extra'
 import originalFs from 'original-fs'
 import { getAppMenu } from './menu'
 import { MultiAccount } from './multi-account'
+import { openWebAuthWindow } from './web-auth'
 import { runUpdater } from './updater'
 import { GameWindow, OptionWindow } from './windows'
 import path, { join } from 'path'
@@ -225,6 +226,11 @@ export class Application {
         platform: platform()
       }
       return JSON.stringify(context)
+    })
+
+    ipcMain.handle(IPCEvents.OPEN_WEB_AUTH, (event, url: string) => {
+      logger.debug('Application -> OPEN_WEB_AUTH')
+      return openWebAuthWindow(url, BrowserWindow.fromWebContents(event.sender) ?? undefined)
     })
 
     ipcMain.on(IPCEvents.OPEN_OPTION, () => {

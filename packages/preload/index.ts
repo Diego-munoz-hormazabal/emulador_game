@@ -255,6 +255,10 @@ const logger: LindoLogger = {
   }
 }
 
+const openWebAuth = (url: string): Promise<string> => {
+  return ipcRenderer.invoke(IPCEvents.OPEN_WEB_AUTH, url)
+}
+
 const lindoApi: LindoAPI = {
   fetchInitialStateAsync,
   resetStore,
@@ -286,6 +290,7 @@ const lindoApi: LindoAPI = {
   sendAutoGroupPathInstruction,
   resetGameData,
   clearCache,
+  openWebAuth,
   logger
 }
 contextBridge.exposeInMainWorld('lindoAPI', lindoApi)

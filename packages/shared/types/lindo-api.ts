@@ -56,5 +56,7 @@ export interface LindoAPI {
   // options
   resetGameData: () => void
   clearCache: () => void
+  // Ankama web auth: resolves with the dofustouch://authorized deep link
+  openWebAuth: (url: string) => Promise<string>
   logger: LindoLogger
 }

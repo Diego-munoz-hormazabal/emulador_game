@@ -44,8 +44,40 @@
                     onDeviceReady: function() {},
                     setUserId: function() {},
                     registerDevice: function() {}
+                },
+                // Ankama web auth: the game opens auth.ankama.com in a "browser tab"
+                // and waits for the dofustouch://authorized deep link. Lindo opens
+                // the page in its own window and forwards the deep link here.
+                browsertab: {
+                    isAvailable: function(success) {
+                        success(!!(window.top.lindoAPI && window.top.lindoAPI.openWebAuth));
+                    },
+                    openUrl: function(url, success, failure) {
+                        window.top.lindoAPI.openWebAuth(url).then(function(link) {
+                            window.lindoDispatchDeepLink(link);
+                        }, function(err) {
+                            console.error('Lindo web auth failed', err);
+                            if (failure) failure(err);
+                        });
+                        if (success) success();
+                    },
+                    close: function() {}
                 }
             }
+        };
+
+        // Minimal ionic-plugin-deeplinks replacement used by the game's web auth
+        window.lindoDeepLinkHandlers = [];
+        window.IonicDeeplink = {
+            onDeepLink: function(handler) {
+                window.lindoDeepLinkHandlers.push(handler);
+            }
+        };
+        window.lindoDispatchDeepLink = function(link) {
+            var match = /^([a-z]+):\/\/([^/?#]*)([^?#]*)\??([^#]*)/i.exec(link);
+            if (!match) return;
+            var data = { url: link, scheme: match[1], host: match[2], path: match[3], queryString: match[4] };
+            window.lindoDeepLinkHandlers.forEach(function(handler) { handler(data); });
         };
         
         if (window.top.platform == "darwin") {
