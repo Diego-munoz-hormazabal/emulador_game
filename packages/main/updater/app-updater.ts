@@ -150,11 +150,14 @@ export class AppUpdater {
             await this._downloadFromWeb()
             return false
           }
-          return autoUpdater.downloadUpdate().catch(async (err) => {
-            logger.error('appUpdater -> unable to download automatically the release', err)
-            await this._downloadFromWeb()
-            return false
-          })
+          return autoUpdater
+            .downloadUpdate()
+            .then(() => false)
+            .catch(async (err) => {
+              logger.error('appUpdater -> unable to download automatically the release', err)
+              await this._downloadFromWeb()
+              return false
+            })
         } else {
           logger.info('appUpdater -> App update ignored.')
           return true

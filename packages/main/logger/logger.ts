@@ -6,7 +6,7 @@ import { LOGS_PATH } from '../constants'
 console.log('LOGS_PATH', LOGS_PATH)
 
 const prettyJson = winston.format.printf((info) => {
-  if (info.message.constructor === Object) {
+  if (typeof info.message === 'object' && info.message !== null && info.message.constructor === Object) {
     info.message = JSON.stringify(info.message, null, 4)
   }
   return `${info.level}: ${info.message}`
